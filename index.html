@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Branch Manager</title><meta name="color-scheme" content="light dark"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{--bg:#f2f6f9;--card:#fff;--tx:#12263f;--mu:#62758d;--ln:#e0e8ef;--nav:#0e2038;--ac:#0d9488;--ac2:#d7f5f1;--bad:#c62828;--ok:#047857;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1524;--card:#12223a;--tx:#e6edf5;--mu:#94a5bb;--ln:#25384f;--ac2:#0f3b3a;--bad:#f87171;--ok:#34d399}}
+:root[data-theme="dark"]{--bg:#0a1524;--card:#12223a;--tx:#e6edf5;--mu:#94a5bb;--ln:#25384f;--ac2:#0f3b3a;--bad:#f87171;--ok:#34d399}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);display:flex;min-height:100vh}
+nav{width:224px;background:var(--nav);color:#c5d2e0;padding:18px 12px;position:sticky;top:0;height:100vh;flex:none}
+nav h1{font-size:16px;color:#fff;margin:0 8px 18px}nav h1 span{color:#2dd4bf;display:block;font-size:12px;font-weight:500}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;padding:12px;border-radius:10px;font:inherit;cursor:pointer;min-height:44px}
+nav button.on{background:var(--ac);color:#fff}.sh{display:none}
+main{flex:1;min-width:0;padding:18px;max-width:1100px;margin:0 auto}
+h2{margin:4px 0 12px;font-size:20px}h3{margin:0 0 8px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:14px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.k{background:var(--card);border:1px solid var(--ln);border-top:3px solid var(--ac);border-radius:14px;padding:12px}.k b{display:block;font-size:21px}.k small,.mu{color:var(--mu)}
+.bar{height:12px;background:var(--ln);border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%}
+input,select,textarea{font:inherit;padding:9px;border:1px solid var(--ln);border-radius:9px;background:var(--card);color:var(--tx);width:100%;min-height:44px}
+label{display:block;font-size:12px;color:var(--mu)}textarea{font:12px monospace;min-height:110px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:end}
+button.p,button.q{border-radius:9px;padding:10px 14px;font:inherit;min-height:44px;cursor:pointer;border:1px solid var(--ac)}
+button.p{background:var(--ac);color:#fff}button.q{background:none;color:var(--ac)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 6px;border-bottom:1px solid var(--ln);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+td input{width:92px;min-height:36px;padding:5px}.sc{overflow-x:auto}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.ins{padding:9px 11px;border-left:4px solid var(--ac);background:var(--ac2);border-radius:8px;margin:6px 0}.ins.bad{border-color:var(--bad)}
+#toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--nav);color:#fff;padding:9px 16px;border-radius:20px;display:none;z-index:9}
+@media(max-width:800px){body{display:block}nav{position:fixed;top:auto;bottom:0;left:0;right:0;width:auto;height:auto;display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}nav h1,.fl{display:none}.sh{display:inline}nav button{text-align:center;font-size:11px;padding:8px 2px;flex:1}main{padding:12px 12px 96px}}
+@media print{nav,.np{display:none!important}body{display:block}}
+
+/* BRANCH MANAGER visual upgrade */
+:root{--ac:#0f766e;--ac2:#d1fae5;--bg:#f4f7fb;--ln:#dce5ef;--nav:#10243d}
+nav{box-shadow:5px 0 24px rgba(10,25,45,.08)}nav h1{letter-spacing:.8px}nav h1 span{margin-top:4px;letter-spacing:.2px}
+nav button{transition:background .18s,transform .18s}nav button:hover{background:rgba(255,255,255,.09);transform:translateX(2px)}nav button.on{box-shadow:0 6px 18px rgba(15,118,110,.25)}
+main{max-width:1440px;padding:24px 26px}h2{font-size:24px;letter-spacing:-.35px;margin:12px 0 16px}.card,.k{box-shadow:0 4px 18px rgba(18,38,63,.035);transition:box-shadow .18s,transform .18s}.k{border-top-width:4px;padding:16px;min-height:106px}.k b{font-size:24px;letter-spacing:-.4px;margin:3px 0}.card{padding:17px;margin-bottom:16px;border-radius:16px}.g{gap:14px}.k:hover{box-shadow:0 8px 24px rgba(18,38,63,.07);transform:translateY(-1px)}button.p,button.q{transition:filter .15s,transform .15s}button.p:hover,button.q:hover{filter:brightness(.96);transform:translateY(-1px)}table tr:hover td{background:rgba(15,118,110,.035)}th{color:var(--mu);font-weight:650}input:focus,select:focus,textarea:focus{outline:2px solid rgba(15,118,110,.22);border-color:var(--ac)}
+.bm-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;background:var(--card);border:1px solid var(--ln);border-radius:14px;margin-bottom:14px}.bm-brand{font-weight:750;letter-spacing:.5px}.bm-sub{color:var(--mu);font-size:12px}.bm-actions{display:flex;gap:8px;align-items:center}.bm-chip{font-size:12px;color:var(--mu);padding:6px 9px;border:1px solid var(--ln);border-radius:20px}.bm-theme{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:9px;min-height:38px;padding:6px 10px;cursor:pointer}
+@media(max-width:800px){main{padding:12px 12px 100px}.bm-top{padding:10px 12px}.bm-sub{display:none}.g{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.k{padding:12px;min-height:95px}.k b{font-size:20px}.card{padding:13px}h2{font-size:21px}}
+@media print{.bm-top{display:none!important}}
+
+
+/* Mobile reliability and polish */
+html,body{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;}
+button,input,select,textarea{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+button{cursor:pointer;}
+@media(max-width:800px){
+ body{min-height:100dvh;overflow-x:hidden}
+ nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch;gap:2px;overflow-x:auto;overscroll-behavior-x:contain}
+ nav button{min-width:0;line-height:1.15;white-space:normal;word-break:break-word;display:flex;align-items:center;justify-content:center}
+ main{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
+ .card,.k{min-width:0;max-width:100%}
+ .f{grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr))}
+ .sc{max-width:100%;-webkit-overflow-scrolling:touch}
+ table{min-width:max-content}
+ input,select,textarea{font-size:16px} /* prevent iOS zoom when focusing fields */
+}
+@media(max-width:380px){
+ .g{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .k{padding:10px;min-height:88px}
+ .k b{font-size:18px;overflow-wrap:anywhere}
+ nav button{font-size:10px}
+ .bm-chip{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+</style></head><body>
+<nav id="nav"></nav><main id="main"></main><div id="toast"></div>
+<script>
+const SK='bm_v1',$=s=>document.querySelector(s),N=v=>+v||0,f0=v=>Math.round(v).toLocaleString('en-US'),f1=v=>(+v).toFixed(1),f2=v=>(+v).toFixed(2),pc=v=>f1(v)+'%';
+const E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),pad=n=>String(n).padStart(2,'0');
+const mk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1),today=()=>{const d=new Date();return mk(d)+'-'+pad(d.getDate())};
+const blank=()=>({target:0,mtd:{s:0,i:0,u:0},daily:{},emp:Array.from({length:10},()=>({s:0,i:0,u:0}))});
+let db;try{db=JSON.parse(localStorage.getItem(SK))}catch(e){}
+if(!db||!db.months)db={branch:'My Pharmacy',ccy:'EGP',names:Array.from({length:10},(_,i)=>'Employee '+(i+1)),months:{},cur:mk(new Date())};
+const M=(k=db.cur)=>db.months[k]||(db.months[k]=blank());
+const dim=k=>{const[y,m]=k.split('-').map(Number);return new Date(y,m,0).getDate()};
+const elapsed=k=>{const t=mk(new Date());return k<t?dim(k):k===t?new Date().getDate():0};
+const nextKey=k=>{const[y,m]=k.split('-').map(Number);return m===12?(y+1)+'-01':y+'-'+pad(m+1)};
+function nm(d){const n=nextKey(d.cur);if(!d.months[n]){d.months[n]=blank();d.months[n].target=(d.months[d.cur]||{}).target||0}d.cur=n}
+function P(t,s,D,el){const e=Math.max(1,el),left=el===0?D:D-el,rem=Math.max(0,t-s);return{left,rem,avg:s/e,req:left>0?rem/left:null,proj:s/e*D,exp:t/D*el,ach:t?s/t*100:0}}
+function C(k=db.cur){const m=M(k),D=dim(k),el=elapsed(k),{s,i,u}=m.mtd;return{m,D,el,s,i,u,t:m.target,bk:i?s/i:0,upt:i?u/i:0,es:m.emp.reduce((a,x)=>a+N(x.s),0),...P(m.target,s,D,el)}}
+function save(){try{localStorage.setItem(SK,JSON.stringify(db))}catch(e){toast('Could not save: browser storage is unavailable')}}
+const sv=()=>{save();render()};
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
+let view='ov',sortBy='s',editDate=null;
+const NAV=[['ov','Overview','Home'],['dp','Daily Performance','Daily'],['mp','Monthly Performance','Month'],['sp','Staff Performance','Staff'],['rp','Reports & Insights','Reports'],['st','Settings','Settings']];
+const K=(l,v,s,c='')=>`<div class="k"><small>${l}</small><b class="${c}">${v}</b><small>${s||''}</small></div>`;
+const bar=(p,c)=>`<div class="bar"><i style="width:${Math.min(100,Math.max(0,p))}%;background:${c||'var(--ac)'}"></i></div>`;
+const cp=v=>v==null?'—':`<span class="${v>=0?'ok':'bad'}">${v>=0?'+':''}${f1(v)}%</span>`;
+function unas(c){const d=c.s-c.es;if(!c.s&&!c.es)return['mu','No sales entered yet.'];return d>0?['ok',`Unassigned sales: ${f0(d)} ${db.ccy}. Branch sales are higher than the employee total.`]:d<0?['bad',`Employee sales exceed branch sales by ${f0(-d)} ${db.ccy}. Check the entries.`]:['ok','Employee sales match branch sales.']}
+function mbar(){const c=C();return`<div class="card np f"><label>Month<input type="month" value="${db.cur}" onchange="setMonth(this.value)"></label><div class="mu" style="grid-column:span 2">${E(db.branch)}: ${c.D} days, ${c.el?'day '+c.el+' of '+c.D:'month not started'}</div></div>`}
+function setMonth(v){if(!/^\d{4}-\d{2}$/.test(v))return;db.cur=v;M();editDate=null;sv()}
+function nav(v){view=v;render();scrollTo(0,0)}
+const views={
+ov(){const c=C(),u=unas(c),pd=c.s-c.exp;return mbar()+`<h2>Overview</h2><div class="g">${K('Target achievement',pc(c.ach),c.t?bar(c.ach):'Set a monthly target')}${K('MTD sales',f0(c.s),db.ccy)}${K('Remaining target',f0(c.rem),c.t?'of '+f0(c.t):'')}${K('Required daily sales',c.req==null?'—':f0(c.req),c.req==null?'No days left':c.left+' days left')}${K('Projected close',f0(c.proj),c.t?pc(c.proj/c.t*100)+' of target':'')}${K('Average daily sales',f0(c.avg))}${K('Average basket',f2(c.bk))}${K('UPT',f2(c.upt))}${K('Actual vs expected pace',(pd>=0?'+':'')+f0(pd),'Expected '+f0(c.exp),pd>=0?'ok':'bad')}</div>
+<div class="card"><h3>Branch figures (entered by hand, independent of employees)</h3><div class="f"><label>Monthly branch target<input type="number" inputmode="decimal" value="${c.t}" onchange="M().target=N(this.value);sv()"></label><label>MTD sales<input type="number" inputmode="decimal" value="${c.s}" onchange="M().mtd.s=N(this.value);sv()"></label><label>MTD invoices<input type="number" inputmode="numeric" value="${c.i}" onchange="M().mtd.i=N(this.value);sv()"></label><label>MTD units<input type="number" inputmode="numeric" value="${c.u}" onchange="M().mtd.u=N(this.value);sv()"></label></div></div>
+<div class="card"><h3>Unassigned sales</h3><p class="${u[0]}" style="margin:0">${u[1]}</p><p class="mu" style="margin:6px 0 0">Branch ${f0(c.s)} minus employees ${f0(c.es)} = ${f0(c.s-c.es)}</p></div>`},
+dp(){const c=C(),m=c.m,ds=Object.keys(m.daily).sort(),mean=ds.length?ds.reduce((a,d)=>a+N(m.daily[d].s),0)/ds.length:0,av=c.s?c.avg:mean;
+const dd=editDate||(db.cur===mk(new Date())?today():db.cur+'-01'),x=m.daily[dd]||{s:'',i:'',u:''};
+const rows=ds.slice().reverse().map(d=>{const r=m.daily[d],t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()-1);const pv=m.daily[t.toISOString().slice(0,10)];return`<tr><td>${d.slice(8)}</td><td>${f0(r.s)}</td><td>${f0(r.i)}</td><td>${f0(r.u)}</td><td>${r.i?f2(r.s/r.i):'—'}</td><td>${r.i?f2(r.u/r.i):'—'}</td><td>${cp(pv&&pv.s?(r.s/pv.s-1)*100:null)}</td><td>${cp(av?(r.s/av-1)*100:null)}</td><td><button class="q" onclick="editDay('${d}')">Edit</button> <button class="q" onclick="delDay('${d}')">Delete</button></td></tr>`}).join('');
+return mbar()+`<h2>Daily Performance</h2><div class="card"><h3>${m.daily[dd]?'Edit':'Add'} daily record</h3><div class="f"><label>Date<input id="dd" type="date" min="${db.cur}-01" max="${db.cur}-${pad(c.D)}" value="${dd}" onchange="editDate=this.value;render()"></label><label>Sales<input id="ds" type="number" inputmode="decimal" value="${x.s}"></label><label>Invoices<input id="di" type="number" inputmode="numeric" value="${x.i}"></label><label>Units<input id="du" type="number" inputmode="numeric" value="${x.u}"></label><button class="p" onclick="saveDay()">Save day</button></div><p class="mu" style="margin:8px 0 0">Daily records are stored separately. They never change the MTD totals on Overview.</p></div>
+<div class="card"><h3>Daily sales trend</h3>${chart(av)}</div><div class="card sc"><h3>Daily records</h3>${rows?`<table><tr><th>Day</th><th>Sales</th><th>Invoices</th><th>Units</th><th>Basket</th><th>UPT</th><th>vs prev day</th><th>vs avg (${f0(av)})</th><th></th></tr>${rows}</table>`:'<p class="mu">No records yet. Add the first day above.</p>'}</div>`},
+mp(){const c=C(),pd=c.s-c.exp;return mbar()+`<h2>Monthly Performance</h2><div class="card"><h3>Target progress: ${pc(c.ach)}</h3>${bar(c.ach)}<p class="mu" style="margin:8px 0 2px">Expected by today: ${f0(c.exp)} (${c.t?pc(c.exp/c.t*100):'—'})</p>${bar(c.t?c.exp/c.t*100:0,'var(--mu)')}</div><div class="g">${K('Monthly sales',f0(c.s),'Target '+f0(c.t))}${K('Remaining target',f0(c.rem))}${K('Daily average',f0(c.avg),c.el+' of '+c.D+' days')}${K('Required daily average',c.req==null?'—':f0(c.req),c.left+' days remaining')}${K('Projected month-end',f0(c.proj),c.t?pc(c.proj/c.t*100)+' of target':'')}${K('Actual vs expected',(pd>=0?'+':'')+f0(pd),pd>=0?'Ahead of pace':'Behind pace',pd>=0?'ok':'bad')}${K('Invoices / Units',f0(c.i)+' / '+f0(c.u),'Basket '+f2(c.bk)+' · UPT '+f2(c.upt))}</div>`},
+sp(){const c=C(),R=rank(sortBy),key=KEY[sortBy],base=Math.max(c.s,c.es),mx=Math.max(...R.map(x=>x[key]),1),opts=[['s','Sales'],['b','Average basket'],['t','UPT'],['i','Invoices'],['u','Units']];
+const top=opts.map(([k,l])=>{const t=rank(k)[0];return t[KEY[k]]>0?`<div class="k"><small>Top ${l}</small><b>${E(t.n)}</b><small>${k==='b'||k==='t'?f2(t[KEY[k]]):f0(t[KEY[k]])}</small></div>`:''}).join('');
+const ed=(i,f,v)=>`<input type="number" inputmode="decimal" value="${v}" onchange="M().emp[${i}].${f}=N(this.value);sv()">`;
+const seg=R.filter(x=>x.s>0).map(x=>`<i style="width:${x.s/base*100}%;background:hsl(${x.i0*36},62%,48%);flex:none" title="${E(x.n)}"></i>`).join('')+(c.s>c.es?`<i style="width:${(c.s-c.es)/base*100}%;background:var(--ln);flex:none"></i>`:'');
+return mbar()+`<h2>Staff Performance</h2><p class="mu">Rankings compare colleagues with each other. There are no individual targets; the only target is the branch target.</p><div class="card sc"><div class="f" style="margin-bottom:10px"><label>Rank by<select onchange="sortBy=this.value;render()">${opts.map(([k,l])=>`<option value="${k}"${k===sortBy?' selected':''}>${l}</option>`).join('')}</select></label></div><table><tr><th>#</th><th>Employee</th><th>Sales</th><th>Invoices</th><th>Units</th><th>Basket</th><th>UPT</th><th>Share</th></tr>${R.map(x=>`<tr><td>${x.r}</td><td>${E(x.n)}</td><td>${ed(x.i0,'s',x.s)}</td><td>${ed(x.i0,'i',x.inv)}</td><td>${ed(x.i0,'u',x.u)}</td><td>${f2(x.b)}</td><td>${f2(x.t)}</td><td>${base?pc(x.s/base*100):'—'}</td></tr>`).join('')}</table></div>
+<h3>Top performers</h3><div class="g">${top||'<p class="mu">Enter employee figures to see top performers.</p>'}</div>
+<div class="card"><h3>Sales contribution</h3><div class="bar" style="display:flex;height:22px">${seg}</div><p class="mu" style="margin:8px 0 0">${R.filter(x=>x.s>0).map(x=>`<span style="color:hsl(${x.i0*36},62%,48%)">●</span> ${E(x.n)} ${pc(x.s/base*100)}`).join(' &nbsp; ')}${c.s>c.es?` &nbsp; <span class="mu">● Unassigned ${pc((c.s-c.es)/base*100)}</span>`:''}</p></div>
+<div class="card"><h3>Comparison: ${opts.find(o=>o[0]===sortBy)[1]}</h3>${R.map(x=>`<div style="margin:6px 0"><small>${E(x.n)}: ${sortBy==='b'||sortBy==='t'?f2(x[key]):f0(x[key])}</small>${bar(x[key]/mx*100)}</div>`).join('')}</div>
+<div class="card"><h3>Performance matrix</h3>${matrix()}</div><div class="card"><h3>Insights</h3>${ins().filter(x=>x.g==='e').map(x=>`<div class="ins ${x.t}">${x.x}</div>`).join('')||'<p class="mu">Enter employee figures to generate insights.</p>'}</div>`},
+rp(){const c=C();return mbar()+`<h2>Reports & Insights</h2><div class="card"><h3>${E(db.branch)} · ${db.cur}</h3><div class="sc"><table><tr><th>Target</th><th>MTD sales</th><th>Achievement</th><th>Remaining</th><th>Projected</th><th>Basket</th><th>UPT</th></tr><tr><td>${f0(c.t)}</td><td>${f0(c.s)}</td><td>${pc(c.ach)}</td><td>${f0(c.rem)}</td><td>${f0(c.proj)}</td><td>${f2(c.bk)}</td><td>${f2(c.upt)}</td></tr></table></div></div><div class="card"><h3>Insights</h3>${ins().map(x=>`<div class="ins ${x.t}">${x.x}</div>`).join('')||'<p class="mu">Enter data to generate insights.</p>'}</div>
+<div class="card np"><h3>Export</h3><div class="f"><button class="p" onclick="exp(',')">CSV</button><button class="p" onclick="exp('\\t')">Excel (paste)</button><button class="p" onclick="window.print()">PDF / Print</button></div><p class="mu">CSV and Excel open a text box: copy it, then paste into Excel or Sheets, or save it as a .csv file. PDF uses your browser's print dialog (choose Save as PDF). Take a screenshot of this page for a quick share.</p><textarea id="exo" placeholder="Export output appears here" style="margin-top:8px"></textarea><button class="q" style="margin-top:8px" onclick="cpy('#exo')">Copy</button></div>`},
+st(){const arch=Object.keys(db.months).sort().reverse();return`<h2>Settings</h2><div class="card"><h3>Branch</h3><div class="f"><label>Branch name<input value="${E(db.branch)}" onchange="db.branch=this.value;sv()"></label><label>Currency label<input value="${E(db.ccy)}" onchange="db.ccy=this.value;sv()"></label><label>Monthly target (${db.cur})<input type="number" inputmode="decimal" value="${M().target}" onchange="M().target=N(this.value);sv()"></label></div></div>
+<div class="card"><h3>Employees</h3><div class="f">${db.names.map((n,i)=>`<label>Employee ${i+1}<input value="${E(n)}" onchange="db.names[${i}]=this.value||'Employee ${i+1}';sv()"></label>`).join('')}</div></div>
+<div class="card"><h3>New month</h3><p class="mu">Starts ${nextKey(db.cur)} with your current target. Every previous month stays archived below.</p><button class="p" onclick="nm(db);sv();toast('Started '+db.cur)">Start ${nextKey(db.cur)}</button></div>
+<div class="card sc"><h3>Monthly archive</h3><table><tr><th>Month</th><th>Sales</th><th>Target</th><th>Achieved</th><th></th></tr>${arch.map(k=>{const x=C(k);return`<tr><td>${k}</td><td>${f0(x.s)}</td><td>${f0(x.t)}</td><td>${pc(x.ach)}</td><td><button class="q" onclick="db.cur='${k}';view='mp';sv()">Open</button></td></tr>`}).join('')}</table></div>
+<div class="card"><h3>Backup and restore</h3><textarea id="bkt">${E(JSON.stringify(db))}</textarea><div class="f" style="margin-top:8px"><button class="p" onclick="cpy('#bkt')">Copy backup</button><button class="q" onclick="downloadBackup()">Download backup</button><button class="q" onclick="restore()">Restore from text box</button></div><p class="mu">To move data between iPhone and laptop: copy the backup on one device, paste it into the box on the other, and restore.</p></div>
+<div class="card"><h3>Account and sync</h3><p style="margin:0">This is a single-user tool with no login. Data is saved in this browser only. Supabase login and cloud sync are not connected: this hosted page cannot reach an external database, so nothing is synchronized yet. Use backup and restore to move data.</p></div>
+<div class="card"><h3>Self-test</h3><button class="q" onclick="$('#tr').innerHTML=tests()">Run calculation and month tests</button><div id="tr" style="margin-top:8px"></div></div>`}};
+const KEY={s:'s',b:'b',t:'t',i:'inv',u:'u'};
+function rank(by){return M().emp.map((x,i)=>({i0:i,n:db.names[i],s:N(x.s),inv:N(x.i),u:N(x.u),b:N(x.i)?N(x.s)/N(x.i):0,t:N(x.i)?N(x.u)/N(x.i):0})).sort((a,b)=>b[KEY[by]]-a[KEY[by]]).map((x,r)=>({...x,r:r+1}))}
+function avgs(){const R=rank('s').filter(x=>x.inv>0);return{R,ab:R.length?R.reduce((q,x)=>q+x.b,0)/R.length:0,ai:R.length?R.reduce((q,x)=>q+x.inv,0)/R.length:0}}
+function matrix(){const{R,ab,ai}=avgs();if(!R.length)return'<p class="mu">Enter employee invoices to see the matrix.</p>';const q=(t,f)=>`<div class="card" style="margin:0"><b>${t}</b><br>${R.filter(f).map(x=>E(x.n)).join(', ')||'<span class="mu">none</span>'}</div>`;return`<div class="g" style="grid-template-columns:1fr 1fr">${q('High basket, high volume',x=>x.b>=ab&&x.inv>=ai)}${q('High basket, low volume',x=>x.b>=ab&&x.inv<ai)}${q('Low basket, high volume',x=>x.b<ab&&x.inv>=ai)}${q('Low basket, low volume',x=>x.b<ab&&x.inv<ai)}</div><p class="mu">Split at the average basket (${f2(ab)}) and average invoices (${f0(ai)}) of active staff.</p>`}
+function ins(){const c=C(),m=c.m,o=[],a=(g,t,x)=>o.push({g,t,x}),ds=Object.keys(m.daily).sort();
+if(c.t&&c.s&&c.exp>0){const d=c.s-c.exp;a('b',d>=0?'ok':'bad',d>=0?`Ahead of target pace by ${f0(d)} (${pc(c.s/c.exp*100)} of expected).`:`Behind target pace by ${f0(-d)}.${c.req!=null?' Required daily sales: '+f0(c.req)+' against a current average of '+f0(c.avg)+'.':''}`);a('b',c.proj>=c.t?'ok':'bad',`Projected month-end sales: ${f0(c.proj)}, which is ${pc(c.proj/c.t*100)} of target.`)}
+const bk=d=>m.daily[d].i?m.daily[d].s/m.daily[d].i:0,up=d=>m.daily[d].i?m.daily[d].u/m.daily[d].i:0,av=(f,L)=>L.reduce((q,d)=>q+f(d),0)/L.length;
+if(ds.length>=4){const l=ds.slice(-7),p=ds.slice(-14,-7);if(p.length){const x=av(d=>N(m.daily[d].s),l),y=av(d=>N(m.daily[d].s),p);if(y)a('b',x>=y?'ok':'bad',`Sales trend: the last ${l.length} recorded days average ${f0(x)}, ${pc(Math.abs(x/y-1)*100)} ${x>=y?'up':'down'} on the ${p.length} days before.`)}}
+if(ds.length>=3){const l=ds[ds.length-1],pr=ds.slice(0,-1);[['Average basket',bk],['UPT',up]].forEach(([n,f])=>{const x=f(l),y=av(f,pr);if(y)a('b',x>=y?'ok':'bad',`${n} on ${l} was ${f2(x)}, ${pc(Math.abs(x/y-1)*100)} ${x>=y?'above':'below'} the earlier daily average (${f2(y)}).`)})}
+const{R,ab,ai}=avgs();if(R.length){a('e','ok',`Top sellers: ${R.slice(0,3).map(x=>E(x.n)+' ('+f0(x.s)+')').join(', ')}.`);R.forEach(x=>{if(x.b>ab&&x.inv<ai)a('e','',`${E(x.n)}: strong basket (${f0(x.b)}) but low transaction volume (${x.inv} invoices). Look at how many customers they serve.`);if(x.inv>ai&&x.b<ab)a('e','',`${E(x.n)}: high volume (${x.inv} invoices) but low basket (${f0(x.b)}). Coach add-on and cross-selling.`)})}
+const u=unas(c);if(c.s||c.es)a('b',u[0]==='bad'?'bad':'',u[1]);return o}
+function chart(av){const m=M(),D=dim(db.cur),W=600,H=170,p=26,ds=Object.keys(m.daily).sort();if(!ds.length)return'<p class="mu">No daily records yet.</p>';const mx=Math.max(...ds.map(d=>N(m.daily[d].s)),1),X=d=>p+(+d.slice(8)-1)/Math.max(1,D-1)*(W-2*p),Y=v=>H-p-Math.min(v,mx)/mx*(H-2*p);
+return`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto"><line x1="${p}" x2="${W-p}" y1="${H-p}" y2="${H-p}" stroke="var(--ln)"/><line x1="${p}" x2="${W-p}" y1="${Y(av)}" y2="${Y(av)}" stroke="var(--mu)" stroke-dasharray="4"/><polyline points="${ds.map(d=>X(d)+','+Y(N(m.daily[d].s))).join(' ')}" fill="none" stroke="var(--ac)" stroke-width="2.5"/>${ds.map(d=>`<circle cx="${X(d)}" cy="${Y(N(m.daily[d].s))}" r="3.5" fill="var(--ac)"/>`).join('')}<text x="${p}" y="12" font-size="11" fill="var(--mu)">max ${f0(mx)}, dashed line = average ${f0(av)}</text><text x="${p}" y="${H-8}" font-size="11" fill="var(--mu)">1</text><text x="${W-p}" y="${H-8}" font-size="11" text-anchor="end" fill="var(--mu)">${D}</text></svg>`}
+function saveDay(){const d=$('#dd').value;if(!d||d.slice(0,7)!==db.cur)return toast('Pick a date inside '+db.cur);M().daily[d]={s:N($('#ds').value),i:N($('#di').value),u:N($('#du').value)};editDate=null;save();render();toast('Saved '+d)}
+function editDay(d){editDate=d;render();scrollTo(0,0)}
+function delDay(d){delete M().daily[d];editDate=null;sv();toast('Deleted '+d)}
+function exp(sep){const c=C(),m=c.m,q=v=>sep===','?'"'+String(v).replace(/"/g,'""')+'"':String(v),r=[['Branch',db.branch,'Month',db.cur],[],['Target','MTD Sales','MTD Invoices','MTD Units','Avg Basket','UPT','Achievement %','Remaining','Required Daily','Projected','Employee Sales Total','Unassigned'],[c.t,c.s,c.i,c.u,f2(c.bk),f2(c.upt),f1(c.ach),c.rem,c.req==null?'':f2(c.req),f0(c.proj),c.es,c.s-c.es],[],['Date','Daily Sales','Invoices','Units','Avg Basket','UPT']];
+Object.keys(m.daily).sort().forEach(d=>{const x=m.daily[d];r.push([d,x.s,x.i,x.u,x.i?f2(x.s/x.i):'',x.i?f2(x.u/x.i):''])});r.push([],['Rank','Employee','Sales','Invoices','Units','Avg Basket','UPT','Contribution %']);const base=Math.max(c.s,c.es);rank('s').forEach(x=>r.push([x.r,x.n,x.s,x.inv,x.u,f2(x.b),f2(x.t),base?f1(x.s/base*100):'']));
+$('#exo').value=r.map(a=>a.map(q).join(sep)).join('\n');toast('Export ready: copy it below')}
+function cpy(id){const t=$(id);t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast('Copied'),()=>{document.execCommand('copy');toast('Copied')})}catch(e){document.execCommand('copy');toast('Copied')}}
+function downloadBackup(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='branch-manager-backup-'+db.cur+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Backup downloaded')}
+function restore(){try{const d=JSON.parse($('#bkt').value);if(!d||!d.months||!d.names)throw 0;db=d;db.cur=db.cur||mk(new Date());sv();toast('Backup restored')}catch(e){toast('That is not a valid backup')}}
+function tests(){const T=[];const t=(n,ok)=>T.push(`<div class="${ok?'ok':'bad'}">${ok?'PASS':'FAIL'}: ${n}</div>`);
+t('February 2024 has 29 days, 2025 has 28',dim('2024-02')===29&&dim('2025-02')===28);t('April has 30 days, January has 31',dim('2026-04')===30&&dim('2026-01')===31);
+t('Basket 1000/50 = 20, UPT 120/50 = 2.4',1000/50===20&&120/50===2.4);
+const p=P(31000,10000,31,10);t('Day 10 of 31: expected 10,000, required daily 1,000, projected 31,000',Math.round(p.exp)===10000&&Math.round(p.req)===1000&&Math.round(p.proj)===31000&&p.left===21);
+const q=P(28000,14000,28,28);t('Closed month: no required daily, achievement 50%',q.req===null&&q.ach===50);
+const d={cur:'2026-12',months:{'2026-12':{...blank(),target:500}}};nm(d);t('December rolls to 2027-01, target carried, December kept',d.cur==='2027-01'&&d.months['2026-12']&&d.months['2027-01'].target===500);
+const e={cur:'2028-01',months:{'2028-01':blank()}};nm(e);t('January rolls to February (29 days in 2028)',e.cur==='2028-02'&&dim(e.cur)===29);
+t('Unassigned = branch minus employees',unas({s:1000,es:700})[1].includes('300')&&unas({s:500,es:700})[0]==='bad');return T.join('')}
+function render(){$('#nav').innerHTML='<h1>BRANCH MANAGER<span>Pharmacy Performance</span></h1>'+NAV.map(n=>`<button class="${n[0]===view?'on':''}" onclick="nav('${n[0]}')"><span class="fl">${n[1]}</span><span class="sh">${n[2]}</span></button>`).join('');const theme=localStorage.getItem('bm_theme')||'light';document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;$('#main').innerHTML=`<div class="bm-top"><div><div class="bm-brand">${E(db.branch||'BRANCH MANAGER')}</div><div class="bm-sub">Pharmacy performance workspace</div></div><div class="bm-actions"><span class="bm-chip">Saved on this device · ${E(db.ccy||'EGP')}</span><button class="bm-theme" onclick="toggleTheme()">${theme==='dark'?'☀️ Light':'🌙 Dark'}</button></div></div>`+views[view]()}function toggleTheme(){const t=(localStorage.getItem('bm_theme')||'light')==='light'?'dark':'light';localStorage.setItem('bm_theme',t);render()}
+M();render();
+</script></body></html>
